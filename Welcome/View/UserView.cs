@@ -1,0 +1,26 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Welcome.ViewModel;
+
+namespace Welcome.View
+{
+    public class UserView
+    {
+        private UserViewModel _viewModel;
+        public UserView(UserViewModel viewModel)
+        { _viewModel = viewModel; }
+
+        public void Display()
+        {
+            Console.Write($"Welcome\nUser:{_viewModel.Name}\nRole:{_viewModel.Role}\n");
+        }
+
+        public void DisplayError()
+        {
+            throw new Exception($"Error Description: {new Exception().Message}");
+        }
+    }
+}
